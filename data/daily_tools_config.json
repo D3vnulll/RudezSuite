@@ -1,0 +1,106 @@
+{
+  "startup": {
+    "urls": [],
+    "apps": [],
+    "folders": []
+  },
+  "end_of_day": {
+    "ticket_keywords": [
+      "ticket",
+      "incident",
+      "case"
+    ],
+    "watch_folders": []
+  },
+  "redaction": {
+    "extra_patterns": [],
+    "mask": "[REDACTED]"
+  },
+  "file_tools": {
+    "rename_prefix_date_format": "%Y%m%d",
+    "snapshot_dir": "data/folder_snapshots"
+  },
+  "dependency_doctor": {
+    "required_folders": [],
+    "required_executables": [
+      "python",
+      "powershell.exe"
+    ]
+  },
+  "jira_snapshot": {
+    "queue_urls": []
+  },
+  "outlook": {
+    "attachment_save_dir": "data/outlook_attachments",
+    "default_days_back": 7
+  },
+  "network_checks": {
+    "default_ports": [
+      80,
+      443,
+      3389
+    ],
+    "timeout_seconds": 5
+  },
+  "worknote": {
+    "default_owner": "",
+    "default_status": "In progress"
+  },
+  "reputation": {
+    "virustotal_url": "https://www.virustotal.com/gui/search/{indicator}",
+    "abuseipdb_url": "https://www.abuseipdb.com/check/{indicator}",
+    "urlscan_url": "https://urlscan.io/search/#{indicator}"
+  },
+  "timezone_helper": {
+    "timezones": [
+      "UTC",
+      "Europe/Berlin",
+      "Europe/London",
+      "US/Eastern",
+      "US/Pacific"
+    ]
+  },
+  "sla": {
+    "business_start": "09:00",
+    "business_end": "17:00",
+    "priority_hours": {
+      "P1": 4,
+      "P2": 8,
+      "P3": 24,
+      "P4": 72
+    },
+    "skip_weekends": true
+  },
+  "change_windows": {
+    "windows": [
+      {
+        "name": "Default weekday window",
+        "days": [
+          "Mon",
+          "Tue",
+          "Wed",
+          "Thu"
+        ],
+        "start": "18:00",
+        "end": "22:00"
+      }
+    ]
+  },
+  "query_builders": {
+    "kql_table": "DeviceEvents",
+    "splunk_index": "main",
+    "splunk_sourcetype": "*",
+    "time_range": "24h"
+  },
+  "firewall": {
+    "default_protocol": "TCP",
+    "default_action": "Allow",
+    "default_environment": "Production"
+  },
+  "evidence": {
+    "bundle_dir": "data/evidence_bundles"
+  },
+  "table_formatter": {
+    "format": "markdown"
+  }
+}
