@@ -1,23 +1,18 @@
 # RudezSuite 2.3.0
 
-A Windows desktop application for managing and running your own commands.
-The repository includes the application and its built-in Daily Tools, with an
-empty command list on first launch.
+RudezSuite is a Windows desktop app for running saved commands, launching
+groups of applications and working with text and files.
 
-## New in 2.3.0
+[Install and start](#install-and-start) · [New in 2.3.0](#new-in-230) · [Application features](#application-features) · [Local data](#commands-and-local-data)
 
-- Open `Applications` from the workspace tabs, Navigate sidebar, or Tools menu.
-- `Browse Applications...` selects one or several executable/shortcut files; `Choose from Start Menu...` provides a searchable application picker. No typed executable paths are required.
-- Select apps and use `Edit Selected` to configure arguments, environment variables, or a working folder with Browse controls. `Start Selected` starts the selected apps together.
-- `Save Selected as Group` retains a named startup group. Choosing the group selects its applications for launch. `Add Selected to Commands` creates reusable application commands in Command Center, available to workflows and schedules.
-- Application libraries/groups are saved per workspace in `applications.json` and included in workspace copies, profile snapshots, command packs and backups. Removing a launcher does not uninstall the application.
-- Launched applications stay open when RudezSuite quits or switches workspace. Explicit process/workflow stop controls can still terminate them.
-- Standard shortcuts resolve to their executable at launch. Store/advertised shortcuts may launch through Windows Shell; no controllable child PID is guaranteed for those hand-offs or apps reusing an existing instance.
-- Console input and console search each have their own expanding row. They stretch with the window instead of remaining short toolbar fields; search also has a `Find Next` button.
+![RudezSuite Command Center with a saved Python calendar command selected, its details on the right and the December calendar in the console](docs/images/command-center.png)
+
+*Command Center in the Ocean theme. The screenshots use a demo workspace.
+Your first launch includes Daily Tools and an empty command list.*
 
 ## Install and start
 
-Install Python and run these commands from the repository folder:
+Install Python, then run the following commands from the repository folder.
 
 ```bat
 python -m pip install -r requirements.txt
@@ -28,14 +23,62 @@ You can also use `install_requirements.bat` and `run_rudez_suite.bat`.
 Windows integrations such as global hotkeys and Outlook require Windows and
 the matching desktop applications.
 
+Press **Shift+X** to open the Manager. In **Command Center**, choose **Add**
+to save your first command or **Import** to load an existing command file.
+
+## New in 2.3.0
+
+### Launch a group of applications
+
+Open **Applications** from the workspace tabs, the **Navigate** sidebar or
+the **Tools** menu. Here, choosing **Writing desk** selects Calculator,
+File Explorer and Notepad. **Start Selected** opens all three together.
+
+![Applications tab with the Writing desk group selected and three highlighted apps in a library of nine](docs/images/launch-group.png)
+
+1. Use **Browse Applications...** to select executables or shortcuts, or search with **Choose from Start Menu...**.
+2. Select one app and choose **Edit Selected** to set arguments, environment variables or a working folder.
+3. Select the apps you want together and choose **Save Selected as Group**. To reuse them in workflows or schedules, choose **Add Selected to Commands**.
+
+Each workspace stores its library and groups in `applications.json`. Workspace
+copies, profile snapshots, command packs and backups include this file.
+Removing a launcher leaves the installed app in place.
+
+Apps stay open when you quit RudezSuite or switch workspaces. Process and
+workflow stop controls can still close them. Standard shortcuts resolve to
+their executable at launch. Store and advertised shortcuts can open
+through the Windows Shell. In those cases, or when an app reuses an existing
+instance, RudezSuite may have no child process to control.
+
+### Search the console
+
+Console input and search now have separate rows that expand with the window.
+Use **Find Next** to move through matching output.
+
 ## Application features
 
-- Command palette, command manager, add/edit/delete, and import/export
-- Configurable global hotkeys: Shift+Z for the palette and Shift+X for the manager
-- Console output, process management, runtime selection, and command preflight
-- Built-in Daily Tools and their configuration, favorites, and history
-- Cockpit, workflows, profiles, themes, notifications, and extension management
-- Tray operation and a Quit Application control in the Manager
+| Application settings | Command palette |
+| --- | --- |
+| ![Notepad launcher configured to open notes.txt in the Public Documents folder](docs/images/application-editor.png) | ![Command palette showing six saved commands matching the word open](docs/images/command-palette.png) |
+| Use **Edit Selected** to open a specific file when you launch an app. | Press **Shift+Z**, type part of a name or category, then press **Enter** to run the selected command. |
+
+### Daily Tools
+
+In **Command Center**, click **Tools...** at the bottom and choose
+**Daily Tools**. This example uses **JSON Beautifier / Minifier** to turn
+one line of JSON into indented output. Leave **Allow file/app/clipboard changes**
+unchecked to preview the result without replacing your clipboard.
+
+![Daily Tools with favorite tools on the left, single-line JSON in the input pane and the formatted result below](docs/images/daily-tools.png)
+
+### More features
+
+- Manage commands with editing, deletion, import and export.
+- Change the global hotkeys for the palette and Manager.
+- Choose a runtime, check commands before running them and manage running processes.
+- Configure Daily Tools, mark favorites and review tool history.
+- Open Cockpit, build workflows and manage profiles, themes, notifications and extensions.
+- Minimize to the system tray or choose **Quit Application** in the Manager.
 
 ## Commands and local data
 
